@@ -63,6 +63,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 
         // Gắn nút vào thanh menu dưới cùng (bottom-menu)
         if (auto menu = this->getChildByID("bottom-menu")) {
+            myButton->setZOrder(100); // Ép nút luôn nằm ở vị trí cuối cùng bên phải
             menu->addChild(myButton);
             menu->updateLayout();
         }
