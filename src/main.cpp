@@ -17,7 +17,7 @@ $on_game(Loaded) {
 
     // Hiển thị bảng thông báo (Popup) lên màn hình
     FLAlertLayer::create(
-        "Thông Tin Phiên Bản",
+        "Version Info",
         message,
         "OK"
     )->show();
