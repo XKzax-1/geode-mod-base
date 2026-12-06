@@ -14,7 +14,7 @@ $on_game(Loaded) {
         if (mod->failedToLoad()) {
             failedCount++;
         }
-        else if (mod->isEnabled()) {
+        else if (mod->isLoaded()) {
             enabledCount++;
         }
         else {
