@@ -8,7 +8,7 @@
 	},
 	"id": "xkzax.checkyourgame",
 	"name": "check your game",
-	"version": "v1.1.0",
+	"version": "v1.2.0",
 	"developer": "XKzax",
 	"description": "Mods are used to check your game version",
 	"dependencies": {
