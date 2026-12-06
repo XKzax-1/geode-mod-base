@@ -1,3 +1,5 @@
+## v1.2.2
+* **bug fix:** Fix the text display error in the notification box. 
 ## v1.2.1
 * **Interface bug fix:** Adjusted the priority order of the `i` button so that it is always on the far right of the bottom menu bar (after the Globed button).
 ## v1.2.0
