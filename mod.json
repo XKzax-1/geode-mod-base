@@ -6,9 +6,9 @@
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"id": "xkzax.checkyourgamevesion",
-	"name": "check your game version",
-	"version": "v1.0.1",
+	"id": "xkzax.checkyourgame",
+	"name": "check your game",
+	"version": "v1.1.0",
 	"developer": "XKzax",
-	"description": "Ban mod tu tao cua toi"
+	"description": "Mods are used to check your game status. "
 }
