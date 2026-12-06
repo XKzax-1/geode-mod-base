@@ -1,8 +1,10 @@
 #include <Geode/Geode.hpp>
+#include <Geode/modify/MenuLayer.hpp>
 
 using namespace geode::prelude;
 
-$on_game(Loaded) {
+// Hàm tạo và hiển thị bảng thông số
+void showVersionPopup() {
     auto gdVersion = Loader::get()->getGameVersion();
     auto geodeVersion = Loader::get()->getVersion();
 
@@ -40,3 +42,35 @@ $on_game(Loaded) {
 
     FLAlertLayer::create("Version Info", message, "OK")->show();
 }
+
+// Thêm nút hình chữ "i" vào màn hình chính (MenuLayer)
+class $modify(MyMenuLayer, MenuLayer) {
+    bool init() {
+        if (!MenuLayer::init()) {
+            return false;
+        }
+
+        // Tạo nút hình chữ "i" tròn màu xanh đặc trưng của game
+        auto sprite = CCSprite::createWithSpriteFrameName("GJ_infoBtn_001.png");
+        sprite->setScale(0.85f); // Thu nhỏ nhẹ cho vừa vặn với hàng nút dưới cùng
+        
+        auto myButton = CCMenuItemSpriteExtra::create(
+            sprite,
+            this,
+            menu_selector(MyMenuLayer::onVersionButton)
+        );
+        myButton->setID("version-info-button"_spr);
+
+        // Gắn nút vào thanh menu dưới cùng (bottom-menu)
+        if (auto menu = this->getChildByID("bottom-menu")) {
+            menu->addChild(myButton);
+            menu->updateLayout();
+        }
+
+        return true;
+    }
+
+    void onVersionButton(CCObject*) {
+        showVersionPopup();
+    }
+};
