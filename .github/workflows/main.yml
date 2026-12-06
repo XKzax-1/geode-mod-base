@@ -14,6 +14,6 @@ jobs:
           target: Android64
       - uses: actions/upload-artifact@v7
         with:
-          name: Check your game()
+          name: Check your game v1.2.2
           path: build/*.geode
           
