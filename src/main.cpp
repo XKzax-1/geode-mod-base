@@ -1,59 +1,82 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <fmt/ranges.h>
 
 using namespace geode::prelude;
 
-// Hàm tạo và hiển thị bảng thông số
 void showVersionPopup() {
     auto gdVersion = Loader::get()->getGameVersion();
-    auto geodeVersion = Loader::get()->getVersion();
+    auto geodeVersion = Loader::get()->getVersion().toVString();
 
     int enabledCount = 0;
     int disabledCount = 0;
-    int failedCount = 0;
+    std::vector<std::string> failedMods;
 
     for (auto* mod : Loader::get()->getAllMods()) {
         if (mod->failedToLoad()) {
-            failedCount++;
-        }
-        else if (mod->isLoaded()) {
+            failedMods.push_back(mod->getName());
+        } else if (mod->isLoaded()) {
             enabledCount++;
-        }
-        else {
+        } else {
             disabledCount++;
         }
     }
 
     std::string modStatus;
-    if (failedCount > 0) {
-        modStatus = fmt::format("<cg>{} đang bật</c> | <cr>{} bị lỗi</c>", enabledCount, failedCount);
+    if (!failedMods.empty()) {
+        modStatus = fmt::format(
+            "<cg>{} đang bật</c> | <cy>{} đang tắt</c>\n<cr>Lỗi ({}): {}</c>",
+            enabledCount, disabledCount, failedMods.size(), fmt::join(failedMods, ", ")
+        );
     } else {
-        modStatus = fmt::format("<cg>{} đang bật</c> | <cy>{} đang tắt</c>", enabledCount, disabledCount);
+        modStatus = fmt::format(
+            "<cg>{} đang bật</c> | <cy>{} đang tắt</c>",
+            enabledCount, disabledCount
+        );
     }
 
     auto message = fmt::format(
-        "Bạn đang chơi Geometry Dash phiên bản: <cg>{}</c>\n"
-        "Phiên bản Geode hiện tại: <cy>{}</c>\n"
+        "Nền tảng: <cb>{}</c>\n"
+        "Geometry Dash: <cg>{}</c>\n"
+        "Geode: <cy>{}</c>\n"
         "Tình trạng Mod: {}",
+        GEODE_PLATFORM_NAME,
         gdVersion,
         geodeVersion,
         modStatus
     );
 
-    FLAlertLayer::create("Info", message, "OK")->show();
+    auto plainText = fmt::format(
+        "Platform: {}\nGD: {}\nGeode: {}\nMods: {} enabled, {} disabled, {} failed",
+        GEODE_PLATFORM_NAME, gdVersion, geodeVersion, enabledCount, disabledCount, failedMods.size()
+    );
+
+    geode::createQuickPopup(
+        "System Info",
+        message,
+        "Đóng", "Sao chép",
+        [plainText](auto, bool btn2) {
+            if (btn2) {
+                clipboard::write(plainText);
+                Notification::create("Đã sao chép thông số!", NotificationIcon::Success)->show();
+            }
+        }
+    );
 }
 
-// Thêm nút hình chữ "i" vào màn hình chính (MenuLayer)
 class $modify(MyMenuLayer, MenuLayer) {
     bool init() {
         if (!MenuLayer::init()) {
             return false;
         }
 
-        // Tạo nút hình chữ "i" tròn màu xanh đặc trưng của game
-        auto sprite = CCSprite::createWithSpriteFrameName("GJ_infoBtn_001.png");
-        sprite->setScale(0.85f); // Thu nhỏ nhẹ cho vừa vặn với hàng nút dưới cùng
-        
+        auto sprite = CircleButtonSprite::createWithSpriteFrameName(
+            "GJ_infoIcon_001.png",
+            1.0f,
+            CircleBaseColor::Green,
+            CircleBaseSize::MediumAlt
+        );
+
         auto myButton = CCMenuItemSpriteExtra::create(
             sprite,
             this,
@@ -61,9 +84,8 @@ class $modify(MyMenuLayer, MenuLayer) {
         );
         myButton->setID("version-info-button"_spr);
 
-        // Gắn nút vào thanh menu dưới cùng (bottom-menu)
         if (auto menu = this->getChildByID("bottom-menu")) {
-            myButton->setZOrder(100); // Ép nút luôn nằm ở vị trí cuối cùng bên phải
+            myButton->setZOrder(100);
             menu->addChild(myButton);
             menu->updateLayout();
         }
