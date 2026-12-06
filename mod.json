@@ -1,0 +1,14 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "xkzax.my-mod",
+	"name": "My Mod",
+	"version": "v1.0.0",
+	"developer": "XKzax",
+	"description": "Ban mod tu tao cua toi"
+}
