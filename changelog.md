@@ -1,3 +1,5 @@
+## v1.2.1
+* **Interface bug fix:** Adjusted the priority order of the `i` button so that it is always on the far right of the bottom menu bar (after the Globed button).
 ## v1.2.0
 * **Added:** Added an `i` info button to the bottom menu on the main screen to view version details anytime.
 * **Improved:** Integrated **Node IDs** for proper button positioning and compatibility with other UI mods.
