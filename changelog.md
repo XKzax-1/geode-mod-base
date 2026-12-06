@@ -1,3 +1,9 @@
+# v1.3.0
+* **Added One-Click Copy:** Upgraded the popup to include a "Sao chép" (Copy) button that exports a clean English summary of your setup to the clipboard.
+* **Failed Mods Diagnostics:** Now detects and lists the exact names of any mods that failed to load.
+* **Platform Display:** Added current OS/platform information to the system overview.
+* **UI Improvement:** Replaced the button icon with Geode's native green `CircleButtonSprite` in the bottom menu bar.
+* 
 ## v1.2.2
 * **bug fix:** Fix the text display error in the notification box. 
 ## v1.2.1
