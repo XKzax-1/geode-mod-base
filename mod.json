@@ -8,10 +8,10 @@
 	},
 	"id": "xkzax.checkyourgame",
 	"name": "check your game",
-	"version": "v1.2.1",
+	"version": "v1.2.2",
 	"developer": "XKzax",
 	"description": "Mods are used to check your game version",
 	"dependencies": {
-		"geode.node-ids": ">=v1.20.0"
+		"geode.node-ids": ">=v1.24.1"
 	}
 }
