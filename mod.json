@@ -6,9 +6,9 @@
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"id": "xkzax.checkyourgame",
-	"name": "check your game",
-	"version": "v1.2.2",
+	"id": "xkzax.QuickSystemInfo",
+	"name": "Quick System Info",
+	"version": "v1.3.0",
 	"developer": "XKzax",
 	"description": "Mods are used to check your game version",
 	"dependencies": {
