@@ -1,10 +1,24 @@
 #include <Geode/Geode.hpp>
-#include <Geode/modify/MenuLayer.hpp>
 
 using namespace geode::prelude;
 
-class $modify(MyMenuLayer, MenuLayer) {
-    void onPlay(CCObject* sender) {
-        FLAlertLayer::create("Xin chao!", "Day la du an doc lap cua toi!", "OK")->show();
-    }
-};
+// Sự kiện này tự động chạy ngay khi game vừa load xong màn hình khởi đầu
+$on_game(Loaded) {
+    // Lấy phiên bản Geometry Dash và phiên bản Geode hiện tại
+    auto gdVersion = Loader::get()->getGameVersion();
+    auto geodeVersion = Loader::get()->getVersion().toVString();
+
+    // Tạo nội dung thông báo
+    auto message = fmt::format(
+        "Bạn đang chơi Geometry Dash phiên bản: <cg>{}</c>\nPhiên bản Geode hiện tại: <cy>{}</c>",
+        gdVersion,
+        geodeVersion
+    );
+
+    // Hiển thị bảng thông báo (Popup) lên màn hình
+    FLAlertLayer::create(
+        "Thông Tin Phiên Bản",
+        message,
+        "OK"
+    )->show();
+}
