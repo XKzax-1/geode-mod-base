@@ -1,1 +1,1 @@
-* Đây là bản mod độc lập đầu tiên của mình
+* This mod lets you know which version of the game you're playing. It's very useful for those who frequently play Geode, allowing them to check if their current version pack is compatible with Geode Loader. 
