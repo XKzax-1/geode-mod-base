@@ -7,13 +7,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Android64
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: Check your game version
+          name: Check your game()
           path: build/*.geode
           
