@@ -14,6 +14,6 @@ jobs:
           target: Android64
       - uses: actions/upload-artifact@v4
         with:
-          name: MyMod
+          name: Check your game version
           path: build/*.geode
           
