@@ -10,5 +10,8 @@
 	"name": "check your game",
 	"version": "v1.1.0",
 	"developer": "XKzax",
-	"description": "Mods are used to check your game status. "
+	"description": "Mods are used to check your game version",
+	"dependencies": {
+		"geode.node-ids": ">=v1.20.0"
+	}
 }
