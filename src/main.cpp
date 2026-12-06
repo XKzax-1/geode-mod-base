@@ -40,7 +40,7 @@ void showVersionPopup() {
         modStatus
     );
 
-    FLAlertLayer::create("Version Info", message, "OK")->show();
+    FLAlertLayer::create("Info", message, "OK")->show();
 }
 
 // Thêm nút hình chữ "i" vào màn hình chính (MenuLayer)
