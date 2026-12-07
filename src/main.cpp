@@ -86,7 +86,7 @@ class $modify(SystemMenuLayer, MenuLayer) {
 
         if (auto menu = this->getChildByID("bottom-menu")) {
             infoBtn->setZOrder(100);
-            menu->addChild(myButton);
+            menu->addChild(infoBtn);
             menu->updateLayout();
         }
 
