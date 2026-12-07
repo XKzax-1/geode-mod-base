@@ -25,12 +25,12 @@ void showVersionPopup() {
     std::string modStatus;
     if (!failedMods.empty()) {
         modStatus = fmt::format(
-            "<cg>{} đang bật</c> | <cy>{} đang tắt</c>\n<cr>Lỗi ({}): {}</c>",
+            "<cg>{} on</c> | <cy>{} off</c>\n<cr>Lỗi ({}): {}</c>",
             enabledCount, disabledCount, failedMods.size(), fmt::join(failedMods, ", ")
         );
     } else {
         modStatus = fmt::format(
-            "<cg>{} đang bật</c> | <cy>{} đang tắt</c>",
+            "<cg>{} on</c> | <cy>{} off</c>",
             enabledCount, disabledCount
         );
     }
@@ -39,7 +39,7 @@ void showVersionPopup() {
         "Nền tảng: <cb>{}</c>\n"
         "Geometry Dash: <cg>{}</c>\n"
         "Geode: <cy>{}</c>\n"
-        "Tình trạng Mod: {}",
+        "mod status: {}",
         GEODE_PLATFORM_NAME,
         gdVersion,
         geodeVersion,
@@ -54,17 +54,17 @@ void showVersionPopup() {
     geode::createQuickPopup(
         "System Info",
         message,
-        "Đóng", "Sao chép",
+        "close", "copy",
         [plainText](auto, bool btn2) {
             if (btn2) {
                 clipboard::write(plainText);
-                Notification::create("Đã sao chép thông số!", NotificationIcon::Success)->show();
+                Notification::create("parameters have been copied!", NotificationIcon::Success)->show();
             }
         }
     );
 }
 
-class $modify(MyMenuLayer, MenuLayer) {
+class $modify(SystemMenuLayer, MenuLayer) {
     bool init() {
         if (!MenuLayer::init()) {
             return false;
@@ -80,7 +80,7 @@ class $modify(MyMenuLayer, MenuLayer) {
         auto myButton = CCMenuItemSpriteExtra::create(
             sprite,
             this,
-            menu_selector(MyMenuLayer::onVersionButton)
+            menu_selector(SystemMenuLayer::onVersionButton)
         );
         myButton->setID("version-info-button"_spr);
 
