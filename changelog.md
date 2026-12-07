@@ -1,3 +1,5 @@
+# v1.4.0
+* Improved some lines of code in the mod
 # v1.3.0
 * **Added One-Click Copy:** Upgraded the popup to include a "Sao chép" (Copy) button that exports a clean English summary of your setup to the clipboard.
 * **Failed Mods Diagnostics:** Now detects and lists the exact names of any mods that failed to load.
