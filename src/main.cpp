@@ -25,7 +25,7 @@ void showVersionPopup() {
     std::string modStatus;
     if (!failedMods.empty()) {
         modStatus = fmt::format(
-            "<cg>{} on</c> | <cy>{} off</c>\n<cr>Lỗi ({}): {}</c>",
+            "<cg>{} on</c> | <cy>{} off</c>\n<cr>Failed ({}): {}</c>",
             enabledCount, disabledCount, failedMods.size(), fmt::join(failedMods, ", ")
         );
     } else {
@@ -36,10 +36,10 @@ void showVersionPopup() {
     }
 
     auto message = fmt::format(
-        "Nền tảng: <cb>{}</c>\n"
+        "Platform: <cb>{}</c>\n"
         "Geometry Dash: <cg>{}</c>\n"
         "Geode: <cy>{}</c>\n"
-        "mod status: {}",
+        "Mod Status: {}",
         GEODE_PLATFORM_NAME,
         gdVersion,
         geodeVersion,
@@ -54,11 +54,11 @@ void showVersionPopup() {
     geode::createQuickPopup(
         "System Info",
         message,
-        "close", "copy",
+        "Close", "Copy",
         [plainText](auto, bool btn2) {
             if (btn2) {
                 clipboard::write(plainText);
-                Notification::create("parameters have been copied!", NotificationIcon::Success)->show();
+                Notification::create("Copied to clipboard!", NotificationIcon::Success)->show();
             }
         }
     );
@@ -77,12 +77,12 @@ class $modify(SystemMenuLayer, MenuLayer) {
             CircleBaseSize::MediumAlt
         );
 
-        auto myButton = CCMenuItemSpriteExtra::create(
+        auto infoBtn = CCMenuItemSpriteExtra::create(
             sprite,
             this,
             menu_selector(SystemMenuLayer::onVersionButton)
         );
-        myButton->setID("version-info-button"_spr);
+        infoBtn->setID("version-info-button"_spr);
 
         if (auto menu = this->getChildByID("bottom-menu")) {
             myButton->setZOrder(100);
