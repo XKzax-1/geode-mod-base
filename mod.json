@@ -7,10 +7,10 @@
 		"ios": "2.2091"
 	},
 	"id": "xkzax.quick_system_info",
-	"name": "Quick System Info",
-	"version": "v1.3.0",
+	"name": "System Info",
+	"version": "v1.4.0",
 	"developer": "XKzax",
-	"description": "Mods are used to check your game version",
+	"description": "Mods help you check minor game parameters. ",
 	"dependencies": {
 		"geode.node-ids": ">=v1.24.1"
 	}
